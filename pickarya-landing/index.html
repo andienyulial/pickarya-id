@@ -3,12 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pickarya!</title>
-  <meta name="description" content="Pickarya adalah platform jual beli digital art yang menghubungkan artist dan buyer dalam satu ekosistem terintegrasi.">
-  <meta property="og:title" content="Pickarya">
-  <meta property="og:description" content="Platform jual beli digital art yang menghubungkan artist dan buyer.">
-  <meta property="og:image" content="assets/pika-happy.webp">
-  <link rel="icon" href="assets/pika-happy.webp" type="image/webp">
+  <!-- ===== SEO: ganti https://pickarya.vercel.app kalau alamat website-mu berbeda ===== -->
+  <title>Pickarya — Creative Marketplace Jasa Desain &amp; Digital Art</title>
+  <meta name="description" content="Pickarya, creative marketplace untuk pesan karya digital. Temukan artist ilustrasi, poster, slide PPT, dan animasi sesuai kategori, level, dan anggaranmu. 100% karya manusia, bayar aman via QRIS.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://pickarya.vercel.app/">
+  <meta name="theme-color" content="#FAD958">
+
+  <!-- Google Search Console: tempel meta verifikasi dari Google di baris bawah ini -->
+  <!-- <meta name="google-site-verification" content="KODE_DARI_GOOGLE"> -->
+
+  <!-- Tampilan saat link dibagikan (WhatsApp, Instagram, X, dll.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pickarya">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:url" content="https://pickarya.vercel.app/">
+  <meta property="og:title" content="Pickarya — Tinggal Pick, Karya Jadi!">
+  <meta property="og:description" content="Creative marketplace untuk pesan ilustrasi, poster, slide PPT, dan animasi dari artist pilihan. 100% karya manusia.">
+  <meta property="og:image" content="https://pickarya.vercel.app/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pickarya — Tinggal Pick, Karya Jadi!">
+  <meta name="twitter:description" content="Creative marketplace untuk pesan karya digital dari artist pilihan.">
+  <meta name="twitter:image" content="https://pickarya.vercel.app/assets/og-image.jpg">
+
+  <!-- Ikon tab & ikon di hasil pencarian Google -->
+  <link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Data terstruktur: bantu Google memahami nama situs & FAQ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "name": "Pickarya", "alternateName": "Pickarya Creative Marketplace", "url": "https://pickarya.vercel.app/", "inLanguage": "id-ID" },
+      { "@type": "Organization", "name": "Pickarya", "url": "https://pickarya.vercel.app/", "logo": "https://pickarya.vercel.app/assets/favicon-192.png", "sameAs": ["https://www.instagram.com/pickarya.id/"] },
+      { "@type": "FAQPage", "mainEntity": [
+        { "@type": "Question", "name": "Apa itu Pickarya?", "acceptedAnswer": { "@type": "Answer", "text": "Marketplace P2P yang mempertemukan buyer dengan artist digital untuk memesan kebutuhan desain secara mudah, terstruktur, dan praktis." } },
+        { "@type": "Question", "name": "Berapa biaya layanannya?", "acceptedAnswer": { "@type": "Answer", "text": "10% per transaksi dari harga karya." } },
+        { "@type": "Question", "name": "Bagaimana cara bayarnya?", "acceptedAnswer": { "@type": "Answer", "text": "Lewat QRIS. Unggah bukti bayar, lalu admin memverifikasi nominal dan buktinya." } },
+        { "@type": "Question", "name": "Apakah bisa revisi?", "acceptedAnswer": { "@type": "Answer", "text": "Bisa. Buyer dapat mengajukan 1× revisi sebelum menyelesaikan pesanan." } },
+        { "@type": "Question", "name": "Kapan artist dibayar?", "acceptedAnswer": { "@type": "Answer", "text": "Setelah buyer menyelesaikan pesanan, admin mentransfer ke rekening artist yang terdaftar." } },
+        { "@type": "Question", "name": "Boleh pakai karya AI?", "acceptedAnswer": { "@type": "Answer", "text": "Tidak. Pickarya hanya untuk karya buatan artist." } }
+      ] }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
