@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pickarya!</title>
+  <meta name="description" content="Pickarya adalah platform jual beli digital art yang menghubungkan artist dan buyer dalam satu ekosistem terintegrasi.">
+  <meta property="og:title" content="Pickarya">
+  <meta property="og:description" content="Platform jual beli digital art yang menghubungkan artist dan buyer.">
+  <meta property="og:image" content="assets/pika-happy.webp">
+  <link rel="icon" href="assets/pika-happy.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="nav">
+  <nav class="nav-inner">
+    <a href="#top" aria-label="Pickarya"><img src="assets/logo.png" alt="Pickarya" class="logo"></a>
+    <div class="nav-right">
+      <a href="#faq" class="nav-link">FAQ</a>
+      <a href="#mulai" class="btn btn-yellow btn-sm">Start</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section id="top" class="sec hero">
+  <div id="homeView" class="hero-frame">
+    <div class="sticker s-left" aria-hidden="true"><img class="float" src="assets/pika-berbinar.webp" alt=""></div>
+    <div class="sticker s-right" aria-hidden="true"><img class="bob" src="assets/pika-happy.webp" alt=""></div>
+
+    <div class="hero-content">
+      <span class="eyebrow">Welcome to Pickarya</span>
+      <div class="title-wrap">
+        <h1 class="hero-title">Tinggal pick,<br>karya jadi!</h1>
+        <span class="burst" aria-hidden="true">NO AI</span>
+      </div>
+      <p class="hero-sub">Tempat buyer dan artist digital ketemuan tanpa drama. Butuh ilustrasi, poster, atau slide presentasi? Pilih artist-nya, pesan, beres.</p>
+      <button type="button" id="openForm" class="btn btn-pill">
+        Dapatkan info terbaru
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- HALAMAN BERLANGGANAN (alur langkah demi langkah) -->
+  <form id="formView" class="steps-form" novalidate hidden>
+    <div class="sf-top">
+      <button type="button" id="sfBack" class="sf-back" aria-label="Kembali">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="sf-segs" id="sfProg" role="progressbar" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-label="Langkah 1 dari 4">
+        <div class="seg"><span></span><b>Nama</b></div>
+        <div class="seg"><span></span><b>Email</b></div>
+        <div class="seg"><span></span><b>Peran</b></div>
+        <div class="seg"><span></span><b>Minat</b></div>
+      </div>
+    </div>
+
+    <div class="sf-stage">
+      <!-- Pika mengintip dari balik kartu, naik saat user mengetik -->
+      <div class="peek" aria-hidden="true"><img id="sfImg" src="assets/pika-netral.webp" alt=""></div>
+      <div id="sfReact" class="react pop" aria-live="polite">Psst… aku ngintip</div>
+
+      <div class="sf-card">
+        <span class="sf-count" id="sfCount">Pertanyaan 1 dari 4</span>
+        <h2 id="sfSay" class="sf-q pop">Hai, aku Pika! Kamu mau dipanggil siapa?</h2>
+        <div class="sf-step" data-step="0">
+          <label for="fNama" class="sr-only">Nama panggilan</label>
+          <input id="fNama" class="sf-input" type="text" autocomplete="nickname" maxlength="60" placeholder="Nama panggilan (boleh samaran)">
+        </div>
+        <div class="sf-step" data-step="1" hidden>
+          <label for="fEmail" class="sr-only">Email aktif</label>
+          <input id="fEmail" class="sf-input" type="email" autocomplete="email" maxlength="120" placeholder="nama@email.com">
+        </div>
+        <div class="sf-step" data-step="2" hidden>
+          <div class="sf-opts" role="radiogroup" aria-label="Peran di Pickarya" data-field="peran"></div>
+        </div>
+        <div class="sf-step" data-step="3" hidden>
+          <div class="sf-opts grid" role="radiogroup" aria-label="Kategori favorit" data-field="minat"></div>
+          <label class="f-check"><input id="fSetuju" type="checkbox" checked> Saya setuju menerima email info dan penawaran dari Pickarya.</label>
+        </div>
+        <span id="fErr" class="f-err" role="alert"></span>
+        <button type="submit" id="fSubmit" class="btn sf-next" disabled>Lanjutkan</button>
+      </div>
+    </div>
+  </form>
+
+</section>
+
+<!-- APA ITU PICKARYA -->
+<section id="apa-itu" class="sec rv">
+  <div class="intro">
+    <div class="intro-text">
+      <h2 class="h2-lg">apa itu pickarya?</h2>
+      <p class="lead">Pickarya adalah platform jual beli digital art yang menghubungkan artist dan buyer dalam satu ekosistem terintegrasi, sekaligus memudahkan artist pemula mendapat exposure yang adil.</p>
+      <span class="label">Fitur Pickarya:</span>
+      <div id="fitur" class="chips"></div>
+    </div>
+    <div class="intro-pika col center">
+      <div id="fiturSay" class="chat pop">Klik fiturnya, Pika jelaskan!</div>
+      <img class="float" src="assets/pika-bingung.webp" alt="Pika penasaran" width="240" height="240">
+    </div>
+  </div>
+</section>
+
+<!-- RUNNING TEXT -->
+<div class="marquee" aria-label="Pickarya: platform jual beli digital art yang menghubungkan artist dan buyer">
+  <div class="marq" id="marq" aria-hidden="true"></div>
+</div>
+
+<!-- FITUR UNGGULAN -->
+<section class="sec rv">
+  <div class="feature">
+    <div class="feature-art">
+      <img class="bob" src="assets/pika-hi.webp" alt="" width="210" height="210">
+      <span class="tag tag-a">QRIS</span><span class="tag tag-b">Terverifikasi</span>
+    </div>
+    <div class="feature-text">
+      <h2 class="h2">aman dari awal sampai akhir</h2>
+      <p class="lead">Bayar lewat QRIS, diverifikasi admin. Artist dibayar setelah pesanan selesai.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <div class="feature reverse">
+    <div class="feature-art">
+      <img class="bob" src="assets/pika-berbinar.webp" alt="" width="210" height="210">
+      <span class="tag tag-a">Beginner</span><span class="tag tag-b">Profesional</span>
+    </div>
+    <div class="feature-text">
+      <h2 class="h2">adil untuk semua artist</h2>
+      <p class="lead">Sistem level memberi artist pemula panggungnya sendiri.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <div class="feature">
+    <div class="feature-art">
+      <img class="bob" src="assets/pika-netral.webp" alt="" width="210" height="210">
+      <span class="tag tag-a">#ilustrasi</span><span class="tag tag-b">#poster</span>
+    </div>
+    <div class="feature-text">
+      <h2 class="h2">portofolio, bukan feed</h2>
+      <p class="lead">Profil yang dirancang khusus untuk menjual karya seni digital.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec rv">
+  <div class="feature reverse">
+    <div class="feature-art">
+      <img class="bob" src="assets/pika-marah1.webp" alt="" width="210" height="210">
+      <span class="tag tag-a">NO AI</span><span class="tag tag-b">Human made</span>
+    </div>
+    <div class="feature-text">
+      <h2 class="h2">100% karya manusia</h2>
+      <p class="lead">Tidak ada karya AI. Setiap pesanan dikerjakan oleh artist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section id="cara-kerja" class="sec rv">
+  <div class="wrap-1000 col center gap-32">
+    <h2 class="h2 tc">begini cara kerjanya</h2>
+    <div class="tabs" role="group" aria-label="Pilih peran">
+      <button type="button" class="tab" data-role="buyer" aria-pressed="true">Saya buyer</button>
+      <button type="button" class="tab" data-role="artist" aria-pressed="false">Saya artist</button>
+    </div>
+    <div class="how">
+      <div class="how-pika col center">
+        <div id="roleSay" class="chat pop">Butuh desain? Begini caranya!</div>
+        <img class="float" src="assets/pika-netral.webp" alt="" width="210" height="210">
+      </div>
+      <ol id="steps" class="steps"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEM LEVEL -->
+<section id="level" class="sec rv level-sec">
+  <div class="wrap-760 col center gap-28 tc">
+    <h2 class="h2">sistem level artist</h2>
+    <div class="level-row">
+      <button type="button" class="round-btn" id="prevLevel" aria-label="Level sebelumnya">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F1B16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="level-card" id="levelCard">
+        <img id="lvImg" class="bob" src="assets/pika-netral.webp" alt="" width="190" height="190" draggable="false">
+        <h3 id="lvName" class="lv-name pop">Beginner</h3>
+        <span id="lvRange" class="pill">0–5 klien</span>
+        <p id="lvDesc" class="lv-desc">Baru membangun portofolio dan audiens pertama.</p>
+      </div>
+      <button type="button" class="round-btn" id="nextLevel" aria-label="Level berikutnya">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F1B16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="mulai" class="sec rv">
+  <div class="wrap-760 col center gap-32 tc">
+    <h2 class="cta-title">your next creative collaboration starts here!</h2>
+    <a class="btn btn-yellow btn-wide" href="https://s.id/pickarya" target="_blank" rel="noopener">Mulai di Pickarya</a>
+  </div>
+</section>
+
+<!-- MASIH RAGU -->
+<section class="sec rv">
+  <div class="wrap-760 col center gap-10 tc">
+    <h2 class="cta-title sm">masih ragu?</h2>
+    <p class="lead mb-22">Pika jawab semuanya di bawah.</p>
+    <div id="raguSay" class="chat pop">Jangan pergi dulu dong…</div>
+    <button type="button" id="ragu" class="plain-btn" aria-label="Hibur Pika">
+      <img id="raguImg" class="bob" src="assets/pika-sedih.webp" alt="Pika" width="220" height="220">
+    </button>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="sec rv">
+  <div class="wrap-760 col gap-14">
+    <div class="col center gap-16 tc mb-18">
+      <div class="faq-icon"><img class="bob" src="assets/pika-siluet.png" alt="" width="88" height="88"></div>
+      <h2 class="h2">pertanyaan seputar pickarya</h2>
+    </div>
+    <div id="faqs" class="col gap-14"></div>
+  </div>
+</section>
+
+<!-- SOCIAL MEDIA -->
+<section class="rv contact-sec">
+  <div class="contact">
+    <div class="col gap-6">
+      <span class="contact-title">social media</span>
+      <span class="muted">Sapa kami di Instagram @pickarya.id</span>
+    </div>
+    <a class="btn btn-yellow" href="https://www.instagram.com/pickarya.id/" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Instagram
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <img src="assets/logo.png" alt="Pickarya" class="logo-inv">
+    <a href="https://www.instagram.com/pickarya.id/" target="_blank" rel="noopener">@pickarya.id</a>
+  </div>
+</footer>
+
+<!-- POP-UP BERHASIL -->
+<div id="doneModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="doneTitle" hidden>
+  <div class="modal-card pop">
+    <img class="bob" src="assets/pika-gembira.webp" alt="" width="150" height="150">
+    <h2 id="doneTitle" class="h2">berhasil!</h2>
+    <p id="doneMsg" class="muted"></p>
+    <button type="button" id="closeDone" class="btn btn-yellow btn-full">Kembali ke home</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
